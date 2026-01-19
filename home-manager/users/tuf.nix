@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -22,18 +27,17 @@
 
     # User applications
     spotify
-    youtube-music
     (discord.override {
       withOpenASAR = true;
       withTTS = true;
     })
-    tdesktop
-    vscodium
     brave
+
+    # Utils tools
+    wofi
 
     # Development tools
     mold
-    gcc
     clang
     lld
     lldb
@@ -41,43 +45,38 @@
   ];
 
   # TUF-specific programs
-  programs.git.enable = true;
-  
-  # Fish shell - enable for plugin support only
-  programs.fish = {
+  # Git configuration
+  programs.git = {
     enable = true;
-    
-    # Fish plugins
-    plugins = [
-      { name = "nix-env"; src = pkgs.fetchFromGitHub { owner = "lilyball"; repo = "nix-env.fish"; rev = "main"; sha256 = "sha256-q6/JQgyyr4XDLYKc+jWMUj+4OkCAJBXqSW+7M4tC+Kw="; }; }
-    ];
-  };
-  
-  # Fish configuration files (Option 2: xdg.configFile)
-  xdg.configFile."fish/config.fish" = {
-    source = ../files/tuf/config.fish;
-  };
-  
-  # FZF key bindings for fish
-  xdg.configFile."fish/conf.d/key-bindings.fish" = {
-    source = ../files/key-bindings.fish;
-  };
-  
-  # Rustup completions (conf.d)
-  xdg.configFile."fish/conf.d/rustup.fish" = {
-    source = ../files/completions/rustup.fish;
-  };
-  
-  # Bun completions
-  xdg.configFile."fish/completions/bun.fish" = {
-    source = ../files/completions/bun.fish;
-  };
-  
-  # Starship configuration (Option 2: xdg.configFile)
-  xdg.configFile."starship.toml" = {
-    source = ../files/tuf/starship.toml;
+    userName = "falcon71181";
+    userEmail = "abhaythakur71181@gmail.com";
+    extraConfig = {
+      credential.helper = "store";
+      "filter \"lfs\"" = {
+        clean = "git-lfs clean -- %f";
+        smudge = "git-lfs smudge -- %f";
+        process = "git-lfs filter-process";
+        required = true;
+      };
+    };
   };
 
+  # Tmux configuration
+  home.file.".tmux.conf" = {
+    text = ''
+      unbind C-b
+      set-option -g prefix C-a
+      bind-key C-a send-prefix
+
+      set -g mouse on
+      set -s exit-empty off
+      set -g base-index 1
+      setw -g pane-base-index 1
+      set-option -wg automatic-rename off
+    '';
+  };
+
+  programs.zsh.enable = true;
   # Kitty configuration
   programs.kitty = {
     enable = true;

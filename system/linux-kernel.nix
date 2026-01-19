@@ -2,8 +2,9 @@
 
 {
   # Linux Kernel
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
-  boot.kernelParams = [ 
+  #boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelParams = [
     "splash"
     "quiet"
     "fbcon=nodefer"
@@ -13,12 +14,12 @@
     "usbcore.autosuspend=-1"
     "video4linux"
     "acpi_rev_override=5"
-    "security=selinux"
+    # "security=selinux"
   ];
   # boot.kernelPatches = [ {
   #      name = "selinux-config";
   #      patch = null;
-  #      extraConfig = '' 
+  #      extraConfig = ''
   #              SECURITY_SELINUX y
   #              SECURITY_SELINUX_BOOTPARAM n
   #              SECURITY_SELINUX_DEVELOP y

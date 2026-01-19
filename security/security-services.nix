@@ -10,7 +10,7 @@
   # };
 
   # Enable Security Services
-  users.users.root.hashedPassword = "!";
+  #users.users.root.hashedPassword = "!";
   security.tpm2 = {
     enable = true;
     pkcs11.enable = true;
@@ -27,14 +27,6 @@
   security.pam.services.hyprlock = { };
   # security.polkit.enable = true;
   programs.browserpass.enable = true;
-  services.clamav = {
-    daemon.enable = true;
-    fangfrisch.enable = true;
-    fangfrisch.interval = "daily";
-    updater.enable = true;
-    updater.interval = "daily"; #man systemd.time
-    updater.frequency = 12;
-  };
   programs.firejail = {
     enable = true;
     wrappedBinaries = {
@@ -59,7 +51,7 @@
         profile = "${pkgs.firejail}/etc/firejail/slack.profile";
       };
       telegram-desktop = {
-        executable = "${lib.getBin pkgs.tdesktop}/bin/telegram-desktop";
+        executable = "${lib.getBin pkgs.telegram-desktop}/bin/telegram-desktop";
         profile = "${pkgs.firejail}/etc/firejail/telegram-desktop.profile";
       };
       brave = {
@@ -82,9 +74,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    vulnix #scan command: vulnix --system
-    clamav #scan command: sudo freshclam; clamscan [options] [file/directory/-]
-    chkrootkit #scan command: sudo chkrootkit
+    vulnix # scan command: vulnix --system
 
     # passphrase2pgp
     pass-wayland

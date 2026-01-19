@@ -48,7 +48,7 @@
     
     # Fish plugins
     plugins = [
-      { name = "nix-env"; src = pkgs.fetchFromGitHub { owner = "lilyball"; repo = "nix-env.fish"; rev = "main"; sha256 = "sha256-q6/JQgyyr4XDLYKc+jWMUj+4OkCAJBXqSW+7M4tC+Kw="; }; }
+      { name = "nix-env"; src = pkgs.fetchFromGitHub { owner = "lilyball"; repo = "nix-env.fish"; rev = "master"; sha256 = "sha256-RG/0rfhgq6aEKNZ0XwIqOaZ6K5S4+/Y5EEMnIdtfPhk="; }; }
     ];
   };
   

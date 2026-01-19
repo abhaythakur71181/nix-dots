@@ -14,25 +14,31 @@
     pass-git-helper
     just
     xh
+    neovim
+    git
+    starship
+    eza
+    ripgrep
+    ugrep
+    tmux
     process-compose
     # mcfly # terminal history
     zellij
     progress
     noti
     topgrade
-    ripgrep
     rewrk
     wrk2
     procs
     tealdeer
     # skim #fzf better alternative in rust
     monolith
-    aria
+    aria2
     # macchina #neofetch alternative in rust
     sd
     ouch
     duf
-    du-dust
+    dust
     fd
     jq
     gh

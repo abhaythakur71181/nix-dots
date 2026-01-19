@@ -12,7 +12,7 @@
     nodePackages_latest.bash-language-server
     nodePackages_latest.graphql-language-service-cli
     vue-language-server
-    sumneko-lua-language-server
+    lua-language-server
     marksman
     markdown-oxide
     nil
@@ -20,14 +20,12 @@
     gopls
     delve
     emmet-language-server
-    buf-language-server
     cmake-language-server
     docker-compose-language-service
     vscode-extensions.vadimcn.vscode-lldb
     slint-lsp
     terraform-ls
-    ansible-language-server
     hyprls
     helix-gpt
-  ];  
+  ];
 }

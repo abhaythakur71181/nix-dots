@@ -5,11 +5,12 @@
   home.packages = with pkgs; [
     spotify
     youtube-music
-    discord.override {
+    discord.override
+    {
       withOpenASAR = true;
       withTTS = true;
     }
-    tdesktop
+    telegram-desktop
     vscodium
     brave
   ];

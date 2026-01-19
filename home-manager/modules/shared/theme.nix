@@ -32,7 +32,7 @@
     };
     iconTheme = {
       name = "Colloid-teal";
-      package = pkgs.colloid-icon-theme.override { colorVariants = ["teal"]; };
+      package = pkgs.colloid-icon-theme.override { colorVariants = [ "teal" ]; };
     };
     cursorTheme = {
       name = "Catppuccin-Macchiato-Teal";
@@ -44,10 +44,5 @@
   # Qt configuration
   qt = {
     enable = true;
-    platformTheme = "gtk2";
-    style = {
-      name = "gtk2";
-      package = pkgs.qt6Packages.qtstyleplugins;
-    };
   };
 }

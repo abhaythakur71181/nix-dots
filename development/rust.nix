@@ -5,10 +5,10 @@
   nixpkgs.overlays = [
     inputs.rust-overlay.overlays.default
   ];
-
   environment.systemPackages = with pkgs; [
-    (rust-bin.fromRustupToolchainFile ../../rust-toolchain.toml)
-    taplo #toml formatter & lsp
+    (rust-bin.fromRustupToolchainFile ../rust-toolchain.toml)
+    nightlyRust
+    taplo
     cargo-watch
     cargo-deny
     cargo-audit
@@ -25,6 +25,6 @@
     cargo-bloat
     cargo-unused-features
     bacon
-    evcxr #rust repl
+    evcxr
   ];
 }

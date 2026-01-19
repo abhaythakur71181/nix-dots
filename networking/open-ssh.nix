@@ -8,7 +8,10 @@
       PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = [ "tuf" "pc ];
+      AllowUsers = [
+        "tuf"
+        "pc"
+      ];
     };
   };
 }

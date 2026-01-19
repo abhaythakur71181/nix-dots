@@ -38,7 +38,7 @@
     podman-compose
     podman-tui
 
-    # lazydocker
-    # docker-credential-helpers
+    lazydocker
+    docker-credential-helpers
   ];
 }

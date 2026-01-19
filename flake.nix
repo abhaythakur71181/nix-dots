@@ -1,10 +1,17 @@
 {
-  description = "XNM's NixOS Configuration";
+  description = "NixOS Configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    rust-overlay.url = "github:oxalica/rust-overlay";
-    wezterm.url = "github:wez/wezterm?dir=nix";
+rust-overlay = {
+    url = "github:oxalica/rust-overlay";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  wezterm = {
+    url = "github:wez/wezterm?dir=nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,6 +52,7 @@
         ./networking/networking.nix
         ./networking/mosh.nix
         ./networking/firewall.nix
+        ./networking/open-ssh.nix
 
         # Security
         ./security/security-services.nix
@@ -61,8 +69,7 @@
         # Development tools
         ./development/programming-languages.nix
         ./development/lsp.nix
-        ./development/rust.nix
-        ./development/wasm.nix
+        # ./development/rust.nix
         ./development/work.nix
 
         # Utilities

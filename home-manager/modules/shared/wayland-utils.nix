@@ -13,20 +13,20 @@
     xdg-utils
     wtype
     wlrctl
-    
+
     # Desktop environment tools
     waybar
-    rofi-wayland
+    rofi
     dunst
     avizo
     wlogout
-    
+
     # Media and image tools
     imagemagick
     ffmpeg_6-full
     wl-screenrec
     gifsicle
-    
+
     # System utilities
     at-spi2-atk
     qt6.qtwayland

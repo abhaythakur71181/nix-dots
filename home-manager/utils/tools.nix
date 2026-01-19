@@ -16,7 +16,7 @@
     
     # Desktop environment tools
     waybar
-    rofi-wayland
+    rofi
     dunst
     avizo
     wlogout
