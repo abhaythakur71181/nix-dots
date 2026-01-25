@@ -63,5 +63,9 @@
     rsclock
     cava
     figlet
+
+    zip
+    unzip
+    p7zip
   ];
 }
