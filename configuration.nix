@@ -5,11 +5,14 @@
 { ... }:
 
 {
-	  imports = [
+  imports = [
     ./hardware-configuration.nix
   ];
 
-	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -19,5 +22,8 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   # FIXME: change it to version from your current, fresh and auto-generated after first installation `configuration.nix` config file
   system.stateVersion = "24.05"; # Did you read the comment?
+
+  services.asusd.enable = true;
+  services.asusd.enableUserService = true;
 
 }
