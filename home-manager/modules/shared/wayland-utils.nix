@@ -16,7 +16,6 @@
     wlrctl
 
     # Desktop environment tools
-    waybar
     rofi
     dunst
     avizo

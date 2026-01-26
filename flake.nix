@@ -11,10 +11,17 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # For ASUS TUF laptop
+    perfmode.url = "github:abhaythakur71181/perfmode";
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }@inputs:
+    {
+      nixpkgs,
+      home-manager,
+      perfmode,
+      ...
+    }@inputs:
     let
       # Common system modules (shared across all configurations)
       commonModules = [
