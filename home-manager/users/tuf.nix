@@ -31,7 +31,9 @@
       withOpenASAR = true;
       withTTS = true;
     })
-    brave
+    firefox
+    gsettings-desktop-schemas
+    glib
 
     # Utils tools
     wofi

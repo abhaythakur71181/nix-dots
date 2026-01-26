@@ -10,8 +10,5 @@
       withOpenASAR = true;
       withTTS = true;
     }
-    telegram-desktop
-    vscodium
-    brave
   ];
 }

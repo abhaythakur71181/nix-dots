@@ -19,13 +19,16 @@
     # Terminal and editor (different from tuf)
     kitty
     vim
-    
+
     # PC-specific applications
     chromium
     vlc
     gimp
     inkscape
-    
+    firefox
+    gsettings-desktop-schemas
+    glib
+
     # Development tools (different set for PC)
     rustc
     cargo
@@ -33,7 +36,7 @@
     python311
     docker
     docker-compose
-    
+
     # Starship for prompt
     starship
   ];
@@ -41,37 +44,45 @@
   # PC-specific programs
   programs.git.enable = true;
   programs.vim.enable = true;
-  
+
   # Fish shell - enable for plugin support only
   programs.fish = {
     enable = true;
-    
+
     # Fish plugins
     plugins = [
-      { name = "nix-env"; src = pkgs.fetchFromGitHub { owner = "lilyball"; repo = "nix-env.fish"; rev = "master"; sha256 = "sha256-RG/0rfhgq6aEKNZ0XwIqOaZ6K5S4+/Y5EEMnIdtfPhk="; }; }
+      {
+        name = "nix-env";
+        src = pkgs.fetchFromGitHub {
+          owner = "lilyball";
+          repo = "nix-env.fish";
+          rev = "master";
+          sha256 = "sha256-RG/0rfhgq6aEKNZ0XwIqOaZ6K5S4+/Y5EEMnIdtfPhk=";
+        };
+      }
     ];
   };
-  
+
   # Fish configuration files (Option 2: xdg.configFile)
   xdg.configFile."fish/config.fish" = {
     source = ../files/pc/config.fish;
   };
-  
+
   # FZF key bindings for fish
   xdg.configFile."fish/conf.d/key-bindings.fish" = {
     source = ../files/key-bindings.fish;
   };
-  
+
   # Rustup completions (conf.d)
   xdg.configFile."fish/conf.d/rustup.fish" = {
     source = ../files/completions/rustup.fish;
   };
-  
+
   # Bun completions
   xdg.configFile."fish/completions/bun.fish" = {
     source = ../files/completions/bun.fish;
   };
-  
+
   # Starship configuration (Option 2: xdg.configFile)
   xdg.configFile."starship.toml" = {
     source = ../files/pc/starship.toml;

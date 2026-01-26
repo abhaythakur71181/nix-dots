@@ -5,6 +5,7 @@
   home.packages = with pkgs; [
     # Wayland compositor utilities
     grim
+    grimblast
     slurp
     swappy
     wl-clipboard
