@@ -1,8 +1,9 @@
-{ pkgs,  ... }:
+{ pkgs, ... }:
 
 {
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 15; # INFO: Defines no of generation to keep
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 2;
   boot.initrd.enable = true;
