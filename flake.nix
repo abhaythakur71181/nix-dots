@@ -49,7 +49,7 @@
         # Display and desktop environments
         ./display/display-manager.nix
         ./display/theme.nix
-        ./display/hyprland.nix
+        # ./display/hyprland.nix
 
         # Networking
         ./networking/networking.nix
@@ -103,6 +103,7 @@
       nixosConfigurations.tuf = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = commonModules ++ [
+          ./display/hyprland.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
