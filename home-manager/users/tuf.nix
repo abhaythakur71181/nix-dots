@@ -38,6 +38,9 @@
     firefox
     gsettings-desktop-schemas
     glib
+    joplin-desktop
+    code-cursor
+    protonvpn-gui
 
     # Utils tools
     wofi

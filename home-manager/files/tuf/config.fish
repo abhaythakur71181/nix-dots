@@ -183,15 +183,8 @@ function prs
     cat $argv | curl -F 'c=@-' https://paste.rs
 end
 
-# Function to set $PROJ before launching nvim
-function launch_nvim
-    set -gx PROJ (pwd)  # Set PROJ to the current working directory
-    command nvim $argv   # Use `command` to avoid infinite loop if `nvim` is aliased
-end
-
 # Alias both vim and nvim to use launch_nvim
-alias vim='launch_nvim'
-alias nvim='launch_nvim'
+alias vim='nvim'
 
 set -gx PATH $PATH ~/.npm-global/bin
 set -gx PATH $PATH ~/.cargo/bin
