@@ -139,6 +139,15 @@
     end
   '';
 
+  # hyprland configurations
+  home.file = {
+    ".config/hypr/" = lib.mkForce {
+      source = ../files/tuf/hypr;
+      recursive = true;
+      force = true;
+    };
+  };
+
   # Starship prompt configuration
   programs.starship = {
     enable = true;
