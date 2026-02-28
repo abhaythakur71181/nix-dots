@@ -14,8 +14,16 @@
     "usbcore.autosuspend=-1"
     "video4linux"
     "acpi_rev_override=5"
+    "snd_hda_intel.dmic_detect=0"
+    "snd_hda_intel.probe_mask=1"
     # "security=selinux"
   ];
+  # 2. Force the correct kernel module and disable power saving
+  # (Power saving can sometimes make the card "disappear")
+  boot.extraModprobeConfig = ''
+    options snd_hda_intel model=auto
+    options snd_hda_intel power_save=0
+  '';
   # boot.kernelPatches = [ {
   #      name = "selinux-config";
   #      patch = null;

@@ -14,7 +14,7 @@
 
   home.username = "tuf";
   home.homeDirectory = "/home/tuf";
-  home.stateVersion = "24.05";
+  home.stateVersion = "25.11";
 
   programs.home-manager.enable = true;
   programs.waybar = {
@@ -31,13 +31,8 @@
 
     # User applications
     spotify
-    (discord.override {
-      withOpenASAR = true;
-      withTTS = true;
-    })
-    firefox
+    brave
     gsettings-desktop-schemas
-    glib
     joplin-desktop
     code-cursor
     protonvpn-gui

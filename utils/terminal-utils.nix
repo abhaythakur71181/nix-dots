@@ -2,6 +2,8 @@
 
 {
   environment.systemPackages = with pkgs; [
+    tree
+    vim
     file
     upx
     git
@@ -23,7 +25,6 @@
     tmux
     process-compose
     # mcfly # terminal history
-    zellij
     progress
     noti
     topgrade

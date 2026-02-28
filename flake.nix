@@ -13,6 +13,7 @@
     };
     # For ASUS TUF laptop
     perfmode.url = "github:abhaythakur71181/perfmode";
+    opencode-flake.url = "github:aodhanhayter/opencode-flake";
   };
 
   outputs =
@@ -20,6 +21,7 @@
       nixpkgs,
       home-manager,
       perfmode,
+      opencode-flake,
       ...
     }@inputs:
     let
@@ -49,7 +51,6 @@
         # Display and desktop environments
         ./display/display-manager.nix
         ./display/theme.nix
-        # ./display/hyprland.nix
 
         # Networking
         ./networking/networking.nix
@@ -120,6 +121,7 @@
       nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = commonModules ++ [
+          ./display/hyprland.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -136,6 +138,7 @@
       nixosConfigurations.default = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = commonModules ++ [
+          ./display/hyprland.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -144,7 +147,7 @@
             home-manager.backupFileExtension = "bck";
             # Configure Home Manager for all users
             home-manager.users.tuf = import ./home-manager/users/tuf.nix;
-            # home-manager.users.pc = import ./home-manager/users/pc.nix;
+            home-manager.users.pc = import ./home-manager/users/pc.nix;
           }
         ];
       };

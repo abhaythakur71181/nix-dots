@@ -7,7 +7,7 @@
     settings = {
       default_session = {
         command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --time-format '%I:%M %p | %a • %h | %F' --cmd start-hyprland";
-        user = "tuf";
+        user = "greeter";
       };
     };
   };

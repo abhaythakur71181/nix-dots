@@ -1,46 +1,46 @@
 ## Set values
 
 # colorschema
-# TokyoNight Color Palette
-set -l foreground c0caf5
-set -l selection 283457
-set -l comment 565f89
-set -l red f7768e
-set -l orange ff9e64
-set -l yellow e0af68
-set -l green 9ece6a
-set -l purple 9d7cd8
-set -l cyan 7dcfff
-set -l pink bb9af7
+    # TokyoNight Color Palette
+    set -l foreground c0caf5
+    set -l selection 283457
+    set -l comment 565f89
+    set -l red f7768e
+    set -l orange ff9e64
+    set -l yellow e0af68
+    set -l green 9ece6a
+    set -l purple 9d7cd8
+    set -l cyan 7dcfff
+    set -l pink bb9af7
 
-# Syntax Highlighting Colors
-set -g fish_color_normal $foreground
-set -g fish_color_command $cyan
-set -g fish_color_keyword $pink
-set -g fish_color_quote $yellow
-set -g fish_color_redirection $foreground
-set -g fish_color_end $orange
-set -g fish_color_error $red
-set -g fish_color_param $purple
-set -g fish_color_comment $comment
-set -g fish_color_selection --background=$selection
-set -g fish_color_search_match --background=$selection
-set -g fish_color_operator $green
-set -g fish_color_escape $pink
-set -g fish_color_autosuggestion $comment
+    # Syntax Highlighting Colors
+    set -g fish_color_normal $foreground
+    set -g fish_color_command $cyan
+    set -g fish_color_keyword $pink
+    set -g fish_color_quote $yellow
+    set -g fish_color_redirection $foreground
+    set -g fish_color_end $orange
+    set -g fish_color_error $red
+    set -g fish_color_param $purple
+    set -g fish_color_comment $comment
+    set -g fish_color_selection --background=$selection
+    set -g fish_color_search_match --background=$selection
+    set -g fish_color_operator $green
+    set -g fish_color_escape $pink
+    set -g fish_color_autosuggestion $comment
 
-# Completion Pager Colors
-set -g fish_pager_color_progress $comment
-set -g fish_pager_color_prefix $cyan
-set -g fish_pager_color_completion $foreground
-set -g fish_pager_color_description $comment
-set -g fish_pager_color_selected_background --background=$selection
+    # Completion Pager Colors
+    set -g fish_pager_color_progress $comment
+    set -g fish_pager_color_prefix $cyan
+    set -g fish_pager_color_completion $foreground
+    set -g fish_pager_color_description $comment
+    set -g fish_pager_color_selected_background --background=$selection
 
 # Hide welcome message & ensure we are reporting fish as shell
 set fish_greeting
 set VIRTUAL_ENV_DISABLE_PROMPT "1"
 set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
-set -x SHELL /run/current-system/sw/bin/fish
+set -x SHELL /usr/bin/fish
 
 ## Export variable need for qt-theme
 if type "qtile" >> /dev/null 2>&1
@@ -50,6 +50,7 @@ end
 # Set settings for https://github.com/franciscolourenco/done
 set -U __done_min_cmd_duration 10000
 set -U __done_notification_urgency_level low
+
 
 ## Environment setup
 # Apply .profile: use this to put fish compatible .profile stuff in
@@ -64,10 +65,18 @@ if test -d ~/.local/bin
     end
 end
 
-## Starship prompt
-if status --is-interactive
-   starship init fish | source
+# Add depot_tools to PATH
+if test -d ~/Applications/depot_tools
+    if not contains -- ~/Applications/depot_tools $PATH
+        set -p PATH ~/Applications/depot_tools
+    end
 end
+
+
+## Starship prompt
+# Starship is initialized automatically by Home Manager when programs.starship.enable = true
+# The initialization happens in ~/.config/fish/conf.d/starship.fish
+# No manual initialization needed here
 
 ## Functions
 # Functions needed for !! and !$ https://github.com/oh-my-fish/plugin-bang-bang
@@ -120,13 +129,15 @@ function copy
 end
 
 ## Useful aliases
+alias nrs='sudo nixos-rebuild switch --flake /etc/nixos#pc'
+alias gc='sudo nix-collect-garbage -d'
 
 # Replace ls with eza
 alias ls 'eza -al --color=always --group-directories-first --icons' # preferred listing
 alias la 'eza -a --color=always --group-directories-first --icons'  # all files and dirs
 alias ll 'eza -l --color=always --group-directories-first --icons'  # long format
 alias lt 'eza -aT --color=always --group-directories-first --icons' # tree listing
-alias ldot 'eza -ald --color=always --group-directories-first --icons .*' # show only dotfiles
+alias l. 'eza -ald --color=always --group-directories-first --icons .*' # show only dotfiles
 
 # Replace some more things with better alternatives
 alias cat 'bat --style header --style snip --style changes --style header'
@@ -141,10 +152,15 @@ alias dir 'dir --color=auto'
 alias grep 'ugrep --color=auto'
 alias egrep 'ugrep -E --color=auto'
 alias fgrep 'ugrep -F --color=auto'
+alias grubup 'sudo update-grub'
+alias hw 'hwinfo --short'                          # Hardware Info
 alias ip 'ip -color'
+alias psmem 'ps auxf | sort -nr -k 4'
+alias psmem10 'ps auxf | sort -nr -k 4 | head -10'
+alias tarnow 'tar -acf '
+alias untar 'tar -zxvf '
 alias vdir 'vdir --color=auto'
 alias wget 'wget -c '
-alias tmux 'tmux -u'
 
 # Help people new to Arch
 alias tb 'nc termbin.com 9999'
@@ -152,17 +168,29 @@ function tb
     cat $argv | nc termbin.com 9999
 end
 
+# Get the error messages from journalctl
+alias jctl 'journalctl -p 3 -xb'
+
+alias tmux 'tmux -u'
 alias paste "curl -F 'c=@-' https://paste.rs"
 function prs
     cat $argv | curl -F 'c=@-' https://paste.rs
 end
 
-# Function to set $PROJ before launching nvim
-function launch_nvim
-    set -gx PROJ (pwd)  # Set PROJ to the current working directory
-    command nvim $argv   # Use `command` to avoid infinite loop if `nvim` is aliased
-end
-
 # Alias both vim and nvim to use launch_nvim
-alias vim='launch_nvim'
-alias nvim='launch_nvim'
+alias vim='nvim'
+
+set -gx PATH $PATH ~/.npm-global/bin
+set -gx PATH $PATH ~/.cargo/bin
+
+# set -gx PATH /nix/store/visih4mxsxih75vfk0sz9b894dy78cys-darwin-rebuild/bin $PATH
+
+# for dir in /nix/store/*/bin
+#     if test -d $dir
+#         set -gx PATH $dir $PATH
+#     end
+# end
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
