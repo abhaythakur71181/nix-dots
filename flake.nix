@@ -73,7 +73,7 @@
         # Development tools
         ./development/programming-languages.nix
         ./development/lsp.nix
-        # ./development/rust.nix
+        ./development/rust.nix
         ./development/work.nix
 
         # Utilities

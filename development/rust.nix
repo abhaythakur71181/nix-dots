@@ -7,7 +7,7 @@
   ];
   environment.systemPackages = with pkgs; [
     (rust-bin.fromRustupToolchainFile ../rust-toolchain.toml)
-    nightlyRust
+    # nightlyRust
     taplo
     cargo-watch
     cargo-deny
@@ -26,5 +26,9 @@
     cargo-unused-features
     bacon
     evcxr
+
+    pkg-config
+    openssl
+    openssl.dev # This provides the headers (.h files) and .pc files
   ];
 }
