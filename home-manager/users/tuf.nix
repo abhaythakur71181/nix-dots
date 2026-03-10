@@ -53,9 +53,11 @@
   # Git configuration
   programs.git = {
     enable = true;
-    userName = "falcon71181";
-    userEmail = "abhaythakur71181@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "falcon71181";
+        email = "abhaythakur71181@gmail.com";
+      };
       credential.helper = "store";
       "filter \"lfs\"" = {
         clean = "git-lfs clean -- %f";
