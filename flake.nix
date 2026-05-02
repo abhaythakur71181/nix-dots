@@ -14,15 +14,16 @@
     # For ASUS TUF laptop
     perfmode.url = "github:abhaythakur71181/perfmode";
     opencode-flake.url = "github:aodhanhayter/opencode-flake";
+    skwd-wall.url = "github:liixini/skwd-wall";
   };
 
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      perfmode,
-      opencode-flake,
-      ...
+    { nixpkgs
+    , home-manager
+    , perfmode
+    , opencode-flake
+    , skwd-wall
+    , ...
     }@inputs:
     let
       # Common system modules (shared across all configurations)

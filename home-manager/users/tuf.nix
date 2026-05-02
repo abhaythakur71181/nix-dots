@@ -1,8 +1,7 @@
-{
-  inputs,
-  lib,
-  pkgs,
-  ...
+{ inputs
+, lib
+, pkgs
+, ...
 }:
 
 {
@@ -40,6 +39,7 @@
     # Utils tools
     wofi
     inputs.perfmode.packages.${pkgs.system}.default
+    inputs.skwd-wall.packages.${pkgs.system}.default
 
     # Development tools
     mold
