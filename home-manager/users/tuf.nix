@@ -35,6 +35,7 @@
     joplin-desktop
     code-cursor
     protonvpn-gui
+    antigravity
 
     # Utils tools
     wofi
